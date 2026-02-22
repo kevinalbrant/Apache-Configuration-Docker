@@ -17,10 +17,39 @@ apt-get install -y openssl openssh-server
 ## 2. PHP installieren
 
 ```bash
-apt-get install -y php libapache2-mod-php
+apt-get install -y php libapache2-mod-php php-mysql
 ```
 
-> Da das httpd-Image kein `a2enmod` kennt, wird das PHP-Modul manuell eingebunden (siehe Schritt 5).
+> Da das httpd-Image kein `a2enmod` kennt, wird das PHP-Modul manuell eingebunden (siehe Schritt 5).  
+> `php-mysql` installiert den PDO MySQL-Treiber für Datenbankverbindungen.
+
+---
+
+## 2a. PHP-Extensions für Symfony installieren
+
+```bash
+apt-get install -y php-xml php-mbstring php-intl php-curl php-zip php-ctype php-iconv php-dom
+```
+
+---
+
+## 2b. Composer installieren (PHP Paketmanager)
+
+```bash
+apt-get install -y php-cli
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php composer-setup.php
+mv composer.phar /usr/local/bin/composer
+rm composer-setup.php
+```
+
+---
+
+## 2c. Node.js und npm installieren (für Angular / React)
+
+```bash
+apt-get install -y nodejs npm
+```
 
 ---
 
@@ -147,7 +176,7 @@ apachectl restart
 echo '<?php phpinfo(); ?>' > /var/www/html/info.php
 ```
 
-Dann im Browser aufrufen: `https://x.x.x.x/info.php`
+Dann im Browser aufrufen: `https://192.168.0.200:1000/info.php`
 
 ---
 
@@ -217,5 +246,5 @@ kill -HUP $(pgrep sshd | head -1)
 ## Hinweise
 
 - **Zertifikatswarnung:** Das selbstsignierte Zertifikat erzeugt eine Browser-Warnung – einfach akzeptieren. Fuer Produktion `certbot` verwenden.
-- **SFTP verbinden:** `sftp sftpuser@x.x.x.x` – man landet direkt in `/var/www/html`.
+- **SFTP verbinden:** `sftp sftpuser@192.168.0.200` – man landet direkt in `/var/www/html`.
 - **Docker Ports:** Container muss mit `-p 1000:443 -p 1002:22 -p 80:80` gestartet sein.
